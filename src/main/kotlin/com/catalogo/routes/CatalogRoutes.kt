@@ -2,14 +2,15 @@ package com.catalogo.routes
 
 import com.catalogo.dto.CategoryRequest
 import com.catalogo.dto.ProductRequest
+import com.catalogo.dto.SyncPushPullRequest
 import com.catalogo.dto.SyncResponse
 import com.catalogo.plugins.BadRequestException
 import com.catalogo.plugins.NotFoundException
 import com.catalogo.repository.CategoryRepository
 import com.catalogo.repository.ProductRepository
+import com.catalogo.service.SyncService
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
-import io.ktor.server.application.ApplicationCall
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.routing.delete
@@ -24,7 +25,8 @@ import java.time.ZoneOffset
 
 fun Application.configureCatalogRoutes(
     categoryRepo: CategoryRepository = CategoryRepository(),
-    productRepo: ProductRepository = ProductRepository()
+    productRepo: ProductRepository = ProductRepository(),
+    syncService: SyncService = SyncService()
 ) {
     routing {
         get("/health") {
@@ -119,6 +121,13 @@ fun Application.configureCatalogRoutes(
                         products = products
                     )
                 )
+            }
+
+            // Sincronización bidireccional (subida + bajada en una sola transacción)
+            post("/sync") {
+                val request = call.receive<SyncPushPullRequest>()
+                val response = syncService.syncPushPull(request)
+                call.respond(response)
             }
         }
     }
