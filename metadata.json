@@ -1,0 +1,6 @@
+{
+  "name": "Catálogo Kotlin API",
+  "description": "Generador y probador de backend REST en Kotlin (Ktor y Spring Boot) con PostgreSQL, normalización de claves, borrado lógico y sincronización offline-first.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
