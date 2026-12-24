@@ -1,8 +1,12 @@
-node_modules/
+.gradle/
 build/
-dist/
-coverage/
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
 .DS_Store
 *.log
-.env*
+.env
+.env.*
 !.env.example
